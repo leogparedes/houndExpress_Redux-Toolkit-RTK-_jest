@@ -1,15 +1,23 @@
 import React from "react";
-import { Guide } from "../../types/guide";
+import { useDispatch, useSelector } from "react-redux";
+import { deleteGuide, updateGuideStatus } from "../../store/guidesSlice";
+import { AppDispatch, RootState } from "../../store/store";
 import "./GuidesList.css";
 
 type Props = {
-  guides: Guide[];
-  onUpdateStatus: (id: string) => void;
-  onDelete: (id: string) => void;
   onShowHistory: (id: string) => void;
 };
 
-export default function GuidesList({ guides, onUpdateStatus, onDelete, onShowHistory }: Props) {
+export default function GuidesList({ onShowHistory }: Props) {
+  const dispatch = useDispatch<AppDispatch>();
+  const guides = useSelector((state: RootState) => state.guides.guides);
+
+  const handleDelete = (id: string) => {
+    const ok = window.confirm("¿Seguro que quieres eliminar esta guía?");
+    if (!ok) return;
+    dispatch(deleteGuide(id));
+  };
+
   return (
     <section className="hx-guides-page">
       <h2 className="hx-guides-title">Guías Registradas</h2>
@@ -39,13 +47,15 @@ export default function GuidesList({ guides, onUpdateStatus, onDelete, onShowHis
                   <td>{g.destination}</td>
                   <td>{g.lastUpdate}</td>
                   <td className="hx-guides-actions">
-                    <button className="btn-update" onClick={() => onUpdateStatus(g.id)}>
+                    <button className="btn-update" onClick={() => dispatch(updateGuideStatus(g.id))}>
                       Actualizar Estado
                     </button>
+
                     <button className="btn-history" onClick={() => onShowHistory(g.id)}>
                       Ver Historial
                     </button>
-                    <button className="btn-delete" onClick={() => onDelete(g.id)}>
+
+                    <button className="btn-delete" onClick={() => handleDelete(g.id)}>
                       ❌ Eliminar
                     </button>
                   </td>

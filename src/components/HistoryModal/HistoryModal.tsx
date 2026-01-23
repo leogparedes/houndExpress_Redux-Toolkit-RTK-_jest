@@ -69,4 +69,3 @@ export default function HistoryModal({ open, guide, onClose }: Props) {
     </div>
   );
 }
-

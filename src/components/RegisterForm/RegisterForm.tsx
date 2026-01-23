@@ -1,11 +1,13 @@
 import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Guide, GuideStatus } from "../../types/guide";
+import { addGuide } from "../../store/guidesSlice";
+import { AppDispatch, RootState } from "../../store/store";
 
-type Props = {
-  onAddGuide: (guide: Guide) => void;
-};
+export default function RegisterForm() {
+  const dispatch = useDispatch<AppDispatch>();
+  const guides = useSelector((state: RootState) => state.guides.guides);
 
-export default function RegisterForm({ onAddGuide }: Props) {
   const [id, setId] = useState("");
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
@@ -21,6 +23,12 @@ export default function RegisterForm({ onAddGuide }: Props) {
       return;
     }
 
+    const exists = guides.some((g) => g.id === id);
+    if (exists) {
+      alert("Esa guía ya existe.");
+      return;
+    }
+
     const newGuide: Guide = {
       id,
       origin,
@@ -32,7 +40,7 @@ export default function RegisterForm({ onAddGuide }: Props) {
       history: [],
     };
 
-    onAddGuide(newGuide);
+    dispatch(addGuide(newGuide));
 
     setId("");
     setOrigin("");
