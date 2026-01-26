@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 import Header from "./components/Header/Header";
 import RegisterForm from "./components/RegisterForm/RegisterForm";
@@ -25,6 +25,12 @@ export default function App() {
     setHistoryOpen(true);
   };
 
+  // Para accesibilidad: enfocar el main cuando cambias de vista (teclado/lector)
+  const mainRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    mainRef.current?.focus();
+  }, [view]);
+
   return (
     <div
       style={{
@@ -35,11 +41,16 @@ export default function App() {
     >
       <Header currentView={view} onChangeView={setView} />
 
-      {view === "register" && <RegisterForm />}
-
-      {view === "status" && <StatusPanel />}
-
-      {view === "list" && <GuidesList onShowHistory={openHistory} />}
+      <main
+        id="main-content"
+        ref={mainRef}
+        tabIndex={-1}
+        aria-label="Contenido principal"
+      >
+        {view === "register" && <RegisterForm />}
+        {view === "status" && <StatusPanel />}
+        {view === "list" && <GuidesList onShowHistory={openHistory} />}
+      </main>
 
       <HistoryModal
         open={historyOpen}
