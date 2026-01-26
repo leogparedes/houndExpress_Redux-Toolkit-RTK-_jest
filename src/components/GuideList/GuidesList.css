@@ -10,9 +10,10 @@
   font-weight: 900;
   letter-spacing: 0.5px;
   margin: 10px 0 22px;
-  color: #0b2f57;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
+
 
 .hx-guides-empty {
   text-align: left;

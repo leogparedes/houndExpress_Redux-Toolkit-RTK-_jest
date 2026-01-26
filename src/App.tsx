@@ -7,6 +7,9 @@ import GuidesList from "./components/GuideList/GuidesList";
 import HistoryModal from "./components/HistoryModal/HistoryModal";
 import { RootState } from "./store/store";
 
+// ✅ Import del background PNG
+import registerGuiasBackground from "./assets/registerGuiasBackground.png";
+
 export default function App() {
   const [view, setView] = useState<"register" | "status" | "list">("register");
 
@@ -25,7 +28,7 @@ export default function App() {
     setHistoryOpen(true);
   };
 
-  // Para accesibilidad: enfocar el main cuando cambias de vista (teclado/lector)
+  // Accesibilidad: enfocar main al cambiar vista (sin cambiar funcionalidad)
   const mainRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     mainRef.current?.focus();
@@ -35,8 +38,15 @@ export default function App() {
     <div
       style={{
         minHeight: "100vh",
-        background:
-          "linear-gradient(135deg, rgba(3, 22, 60, 0.95), rgba(0, 0, 0, 0.55))",
+
+        // ✅ Fondo con imagen PNG + overlay oscuro para que el texto se lea
+        backgroundImage: `
+          linear-gradient(135deg, rgba(3, 22, 60, 0.88), rgba(0, 0, 0, 0.55)),
+          url(${registerGuiasBackground})
+        `,
+        backgroundSize: "cover, cover",
+        backgroundPosition: "center, center",
+        backgroundRepeat: "no-repeat, no-repeat",
       }}
     >
       <Header currentView={view} onChangeView={setView} />
@@ -60,3 +70,4 @@ export default function App() {
     </div>
   );
 }
+
